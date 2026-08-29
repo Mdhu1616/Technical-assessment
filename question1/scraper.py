@@ -118,6 +118,5 @@ def main():
         print(f"   Selling Price: {product['price']}")
         print("-" * 70)
 
-
 if __name__ == "__main__":
     main()
