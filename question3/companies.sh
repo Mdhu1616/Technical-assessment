@@ -79,7 +79,6 @@ def process_csv(file_name):
 
     return True
 
-
 if not process_csv(sys.argv[1]):
     sys.exit(1)
 PYTHON
