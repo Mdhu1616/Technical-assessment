@@ -13,6 +13,8 @@ technical-assignment/
 │   └── queries.sql
 └── question3/
     └── companies.sh
+```
+
 Question 1 - Python Web Scraping
 Description
 
