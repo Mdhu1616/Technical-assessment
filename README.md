@@ -1,6 +1,12 @@
 # Technical Assignment
 
-This repository contains solutions for the three questions in the technical assignment.
+This repository contains solutions for the three questions in the technical assignment:
+
+1. Python Web Scraping
+2. SQL and Database
+3. Unix Shell Scripting
+
+---
 
 ## Project Structure
 
@@ -14,18 +20,22 @@ technical-assignment/
 └── question3/
     └── companies.sh
 ```
-
 Question 1 - Python Web Scraping
 Description
 
 The Python program searches the MDComputers website using a search term provided by the user.
 
-It retrieves the search-results page, parses the HTML using BeautifulSoup, and extracts:
+It:
 
-Product name
-Selling price
+Accepts the search term at runtime.
+Constructs the MDComputers search request dynamically.
+Retrieves the search-results page.
+Parses the HTML using BeautifulSoup.
+Extracts product names and selling prices.
+Displays the results in a readable format.
+Handles basic request failures and empty search results.
 
-The search term is provided at runtime and is not hard-coded.
+The search term is not hard-coded.
 
 Prerequisites
 Python 3.8 or later
@@ -41,7 +51,7 @@ From the repository root:
 
 python question1/scraper.py
 
-Enter a search term when prompted:
+The program will prompt for a search term:
 
 Enter search term: external hard drive
 Example Output
@@ -65,12 +75,14 @@ The program handles:
 Empty search terms
 HTTP request failures
 Connection errors
-Timeouts
+Request timeouts
 Cases where no products are found
-Limitations
-
-The scraper depends on the HTML structure of the MDComputers website. If the website changes its page structure or blocks automated requests, the CSS selectors may need to be updated.
-
+Assumptions and Limitations
+The scraper depends on the current HTML structure of the MDComputers search-results page.
+If MDComputers changes its HTML structure, the HTML selectors may need to be updated.
+The website may restrict automated requests, which can result in an HTTP 403 response.
+Product names and prices can change because the website is live.
+---------------------------------------------------------------------------------------------------
 Question 2 - SQL and Database
 Description
 
@@ -78,11 +90,11 @@ The SQL queries are written for the public Rfam MySQL database.
 
 The queries answer the following:
 
-Count the types of Acacia plants in the taxonomy table.
-Find the wheat type with the longest DNA sequence.
-Find Rfam families with a maximum DNA sequence length greater than 1,000,000 and return page 9 with 15 results per page.
+2A: Count the different Acacia plant types present in the taxonomy table.
+2B: Determine which type of wheat has the longest DNA sequence.
+2C: Generate a list of Rfam families with a maximum DNA sequence length greater than 1,000,000, sorted by sequence length in descending order, and return page 9 with 15 results per page.
 
-The queries use joins between relevant Rfam tables such as:
+The queries use relevant Rfam tables including:
 
 family
 rfamseq
@@ -93,66 +105,58 @@ Access to the Rfam public MySQL database
 MySQL client or MySQL Workbench
 Database Connection
 
-Rfam provides a read-only public MySQL database.
+Open:
 
-Connection details:
+question2/queries.sql
 
-Host: mysql-rfam-public.ebi.ac.uk
-Port: 4497
-Database: Rfam
-Username: rfamro
-Running the Queries
+in MySQL Workbench or another MySQL client.
 
-Open question2/queries.sql in MySQL Workbench or another MySQL client.
-
-Run each query separately and verify the results.
+Run each query separately and verify the returned results.
 
 Query Pagination
 
-For Question 2C:
+Question 2C requires 15 results per page and page 9.
 
-Results per page = 15
-Page = 9
+The offset is calculated as:
 
-OFFSET = (9 - 1) × 15
-       = 120
+(9 - 1) × 15 = 120
 
-Therefore, the query uses:
+Therefore:
 
 LIMIT 15 OFFSET 120
 
-which returns results 121–135 after sorting.
+returns records 121 through 135 after the required sorting.
 
-Limitations
-
+Assumptions and Limitations
+The queries depend on the current Rfam database schema.
 The Rfam public database is updated with new releases, so query results may change over time.
-
+The queries should be tested against the public Rfam database before submission.
 Question 3 - Unix Shell Scripting
 Description
 
-The shell script accepts the S&P 500 companies CSV dataset URL as a command-line argument.
+The shell script processes the S&P 500 companies CSV dataset.
 
-It:
+The script:
 
+Accepts the CSV URL as a command-line argument.
 Downloads the CSV dataset.
 Processes the CSV data.
-Extracts:
-Company name
-Headquarters location
-Founding year
+Extracts company name, headquarters location, and founding year.
 Sorts the records by founding year.
-Displays the processed information.
+Displays the processed information in a readable format.
+Handles missing arguments and download/processing errors.
 Prerequisites
-Git Bash, Linux, macOS, or another Unix-like environment
+Bash
+Git Bash, Linux, macOS, WSL, or another Unix-like environment
 curl
 Python 3
 Running the Script
 
-From the repository root:
+From the repository root, make the script executable:
 
 chmod +x question3/companies.sh
 
-Then run:
+Run it with the dataset URL:
 
 ./question3/companies.sh "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/refs/heads/main/data/constituents.csv"
 
@@ -178,15 +182,15 @@ Missing URL arguments
 Invalid or inaccessible URLs
 CSV download failures
 Missing required CSV columns
-Records without a valid founding year
+Records without a recognizable founding year
 Assumptions and Limitations
-The supplied URL is expected to point to a valid CSV file with the required columns.
-The script uses the first four-digit year from the Founded field.
-Companies without a recognizable founding year are skipped.
-The dataset may change over time.
+The supplied URL is expected to point to a valid CSV file containing the required columns.
+The script extracts the first four-digit year from the Founded field.
+Records without a recognizable founding year are skipped.
+The source dataset may change over time.
 Dependencies
 Question 1
-Python 3
+Python 3.8+
 requests
 beautifulsoup4
 Question 2
@@ -200,16 +204,3 @@ References
 MDComputers: https://mdcomputers.in/
 Rfam Database Documentation: https://docs.rfam.org/en/latest/database.html
 S&P 500 Companies Dataset: https://github.com/datasets/s-and-p-500-companies
-
-### Before you commit the README
-
-One important thing: **don't leave the example output as generic "Example Company" if you have already tested the script.** Replace it with a small sample of the actual output you observed.
-
-Also, only claim things under **Error Handling** and **Limitations** that your current code actually implements.
-
-Then save it and run:
-
-```bash
-git add README.md
-git commit -m "Update project documentation"
-git push
